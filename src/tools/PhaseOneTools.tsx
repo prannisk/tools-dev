@@ -103,7 +103,7 @@ function SplitPdf() {
       }
       if(!indexes.size)throw new Error('Enter at least one page number.')
       const output=await PDFDocument.create(),pages=await output.copyPages(source,[...indexes].sort((a,b)=>a-b));pages.forEach(page=>output.addPage(page))
-      const bytes=await output.save();download(new Blob([bytes],{type:'application/pdf'}),file.name.replace(/\.pdf$/i,'')+'-extracted.pdf')
+      const bytes=await output.save();download(new Blob([new Uint8Array(bytes).buffer as ArrayBuffer],{type:'application/pdf'}),file.name.replace(/\.pdf$/i,'')+'-extracted.pdf')
       setMessage('Extracted '+indexes.size+' of '+total+' pages.')
     }catch(e){setError(e instanceof Error?e.message:'Could not split this PDF. Password-protected PDFs may not be supported.')}finally{setBusy(false)}
   }
