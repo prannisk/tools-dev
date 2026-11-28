@@ -30,20 +30,35 @@ export default async function handler(req, res) {
       }
     }
     if (!upstream || !upstream.ok || !upstream.body) return res.status(502).json({ error: 'Instagram media could not be fetched. The link may have expired.' })
-    const length = Number(upstream.headers.get('content-length') || 0)
+    const lengthHeader = upstream.headers.get('content-length')
+    const length = Number(lengthHeader || 0)
     if (length > MAX_BYTES) return res.status(413).json({ error: 'This video exceeds the 100 MB download limit.' })
     const type = (upstream.headers.get('content-type') || '').split(';')[0].toLowerCase()
     if (!(type.startsWith('video/') || type === 'application/octet-stream')) {
       return res.status(415).json({ error: 'The media host did not return a video file.' })
     }
-    const data = Buffer.from(await upstream.arrayBuffer())
-    if (data.length > MAX_BYTES) return res.status(413).json({ error: 'This video exceeds the 100 MB download limit.' })
-    if (!data.length) return res.status(502).json({ error: 'Instagram returned an empty media file.' })
+    res.statusCode = 200
     res.setHeader('Content-Type', 'video/mp4')
-    res.setHeader('Content-Length', String(data.length))
     res.setHeader('Content-Disposition', 'attachment; filename="instagram-reel.mp4"')
-    return res.status(200).send(data)
+    res.setHeader('X-Content-Type-Options', 'nosniff')
+    if (lengthHeader && length > 0) res.setHeader('Content-Length', String(length))
+    // Stream the video to avoid buffering large files in a serverless function.
+    const reader = upstream.body.getReader()
+    let total = 0
+    while (true) {
+      const { done, value } = await reader.read()
+      if (done) break
+      total += value.byteLength
+      if (total > MAX_BYTES) {
+        await reader.cancel().catch(() => {})
+        res.destroy()
+        return
+      }
+      if (!res.write(Buffer.from(value))) await new Promise(resolve => res.once('drain', resolve))
+    }
+    return res.end()
   } catch {
-    return res.status(500).json({ error: 'Download failed. Please retry with a fresh Reel link.' })
+    if (!res.headersSent) return res.status(500).json({ error: 'Download failed. Please retry with a fresh Reel link.' })
+    return res.destroy()
   }
 }
