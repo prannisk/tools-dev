@@ -66,3 +66,15 @@
 .theme-light .secondary{background:#f4f5fa;border-color:#dce2ec;color:#4d5a70}
 .theme-light .primary{background:linear-gradient(110deg,#8065df,#e88eb6);color:#fff}
 @media(max-width:760px){.theme-toggle{padding:8px 9px}.theme-toggle span{display:none}}
+
+/* Production UI corrections — Namma Tools */
+.crumb{display:flex;align-items:center;gap:7px}.crumb strong{font-weight:800;color:var(--text)}
+.feature-visual{position:relative;isolation:isolate;background-size:cover;background-position:center;overflow:hidden}
+.feature-visual:after{content:"";position:absolute;z-index:-1;right:7%;top:50%;width:210px;height:210px;transform:translateY(-50%);border-radius:48px;border:1px solid #ffffff24;background:linear-gradient(145deg,#ffffff12,#ffffff04);box-shadow:0 20px 70px #0003}
+.feature-copy{position:relative;z-index:1}.feature-copy h2{color:#fff!important;text-shadow:0 2px 18px #0008}.feature-copy p{color:#e0e6f2!important}
+.feature-controls{position:relative;z-index:2}
+.theme-light .feature-visual{background-blend-mode:normal}
+.theme-light .feature-copy h2{color:#fff!important}
+.theme-light .feature-copy p{color:#eef2fb!important}
+.meta-help{display:inline-flex;align-items:center;gap:6px;margin:10px 0 14px;color:var(--accent);font-size:13px;text-decoration:none}
+@media(max-width:760px){.feature-visual{min-height:220px;padding:20px 17px}.feature-visual:after{right:-30px;width:165px;height:165px}.feature-copy{max-width:70%}.feature-copy h2{font-size:25px;overflow-wrap:anywhere}.feature-controls button{width:35px;height:35px}.crumb strong{font-size:13px}}
