@@ -21,11 +21,11 @@ const tools:Tool[]=[
 {id:'audio',name:'Video to Audio',description:'Extract audio from a local video and save it as WAV.',category:'Video & Audio',icon:FileAudio},
 {id:'instagram',name:'Instagram Reel Downloader',description:'Download supported public Instagram Reels as MP4.',category:'Video & Audio',icon:Video},
 {id:'pdf',name:'PDF to Word',description:'Extract selectable PDF text into an editable Word document.',category:'PDF & Documents',icon:FileText,},
-{id:'merge',name:'Merge PDF',description:'Combine multiple PDF documents into one PDF file.',category:'PDF & Documents',icon:FileText},
-{id:'compress-video',name:'Video Compressor',description:'Compress videos locally and export WebM.',category:'Video & Audio',icon:Video,badge:'Coming soon'},
-{id:'invoice',name:'Invoice Maker',description:'Create and print a professional invoice.',category:'Business tools',icon:BriefcaseBusiness,badge:'Coming soon'},
-{id:'unit',name:'Unit Converter',description:'Convert length, weight, temperature and volume.',category:'Calculators',icon:ArrowLeftRight,badge:'Coming soon'},
-{id:'hashtags',name:'Hashtag Helper',description:'Generate relevant hashtags from your post topic.',category:'Business tools',icon:Hash,badge:'Coming soon'}
+{id:'merge',name:'Merge PDF',description:'Combine multiple PDF documents into one PDF file.',category:'PDF & Documents',icon:FilePlus2},
+{id:'compress-video',name:'Video Compressor',description:'Compress videos locally and export WebM.',category:'Video & Audio',icon:Video},
+{id:'invoice',name:'Invoice Maker',description:'Create and print a professional invoice.',category:'Business tools',icon:BriefcaseBusiness},
+{id:'unit',name:'Unit Converter',description:'Convert length, weight, temperature and volume.',category:'Calculators',icon:ArrowLeftRight},
+{id:'hashtags',name:'Hashtag Helper',description:'Generate relevant hashtags from your post topic.',category:'Business tools',icon:Hash}
 ]
 const number=(n:number)=>new Intl.NumberFormat('en-IN',{maximumFractionDigits:2}).format(n)
 function save(blob:Blob,name:string){const u=URL.createObjectURL(blob),a=document.createElement('a');a.href=u;a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(u),1200)}
