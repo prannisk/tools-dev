@@ -28,7 +28,7 @@ async function metaGet(url: URL, token: string): Promise<any> {
 }
 
 /** Finds a Reel only inside the currently authenticated Instagram professional account. */
-export async function findOwnedInstagramVideo(shortcode: string, tokenInput: string): Promise<MetaMedia> {
+export async function findOwnedInstagramVideo(shortcode: string, tokenInput: string): Promise<MetaMedia & { media_url: string }> {
   const token = tokenInput.trim()
   if (!token || token.length < 20) throw new Error('Paste a valid Instagram access token from Meta.')
   const me = await metaGet(new URL(GRAPH_BASE + '/' + API_VERSION + '/me?fields=id,username'), token)
@@ -48,7 +48,7 @@ export async function findOwnedInstagramVideo(shortcode: string, tokenInput: str
     if (found) {
       if (found.media_type !== 'VIDEO') throw new Error('This Instagram post is not a downloadable video.')
       if (!found.media_url) throw new Error('Instagram did not provide a video file. The Reel may contain licensed/copyrighted audio or its download is restricted.')
-      return found
+      return { ...found, media_url: found.media_url }
     }
     const nextUrl = payload?.paging?.next
     if (!nextUrl) break
