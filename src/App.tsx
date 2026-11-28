@@ -7,7 +7,7 @@ import { extractInstagramShortcode } from './lib/instagram'
 import PhaseOneTool from './tools/PhaseOneTools'
 import {Search,Zap,ShieldCheck,Sparkles,ArrowUpRight,Menu,X,FileText,Image,Video,Type,Code2,Calculator,BriefcaseBusiness,Wrench,QrCode,CaseSensitive,Braces,Binary,Percent,Receipt,CalendarDays,CreditCard,FileAudio,ImageDown,Heart,Upload,Download,LockKeyhole,Check,ChevronLeft,ChevronRight,Pause,Play,FilePlus2,Printer,Hash,ArrowLeftRight,Scissors,FileImage,GraduationCap} from 'lucide-react'
 type Tool={id:string;name:string;description:string;category:string;icon:any;badge?:string}
-const cats=[['All tools',Wrench],['PDF & Documents',FileText],['Image tools',Image],['Video & Audio',Video],['Text tools',Type],['Developer tools',Code2],['Calculators',Calculator],['Business tools',BriefcaseBusiness],['Student tools',Calculator]] as const
+const cats=[['All tools',Wrench],['PDF & Documents',FileText],['Image tools',Image],['Video & Audio',Video],['Text tools',Type],['Developer tools',Code2],['Calculators',Calculator],['Business tools',BriefcaseBusiness],['Student tools',GraduationCap]] as const
 const tools:Tool[]=[
 {id:'word',name:'Word Counter',description:'Count words, characters, sentences and reading time.',category:'Text tools',icon:Type},
 {id:'case',name:'Case Converter',description:'Convert text to uppercase, lowercase or title case.',category:'Text tools',icon:CaseSensitive},
@@ -31,7 +31,7 @@ const tools:Tool[]=[
 {id:'image-convert',name:'Image Format Converter',description:'Convert images between JPEG, PNG and WebP formats.',category:'Image tools',icon:ImageDown},
 {id:'pdf-split',name:'Split PDF',description:'Extract selected pages or page ranges into a new PDF.',category:'PDF & Documents',icon:Scissors},
 {id:'pdf-image',name:'PDF to JPG / PNG',description:'Convert PDF pages into downloadable PNG images.',category:'PDF & Documents',icon:FileImage},
-{id:'cgpa',name:'CGPA Calculator',description:'Calculate credit-weighted SGPA on a configurable 10-point scale.',category:'Student tools',icon:GraduationCap}
+{id:'cgpa',name:'CGPA Calculator',description:'Calculate credit-weighted CGPA on a configurable 10-point scale.',category:'Student tools',icon:GraduationCap}
 ]
 const number=(n:number)=>new Intl.NumberFormat('en-IN',{maximumFractionDigits:2}).format(n)
 function save(blob:Blob,name:string){const u=URL.createObjectURL(blob),a=document.createElement('a');a.href=u;a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(u),1200)}
