@@ -1,4 +1,4 @@
-import { useRef, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { PDFDocument } from 'pdf-lib'
 import * as pdfjsLib from 'pdfjs-dist'
 import { Download, FileImage, FilePlus2, Plus, Scissors, Trash2, Upload } from 'lucide-react'
@@ -31,14 +31,15 @@ function ImageResizer() {
   const [error, setError] = useState('')
   const [dimensions, setDimensions] = useState<{w:number;h:number}|null>(null)
   const [ratio, setRatio] = useState(1)
-  const load = (f: File | null) => {
-    setFile(f); setMessage(''); setError(''); setDimensions(null)
-    if (!f) return
-    const url = URL.createObjectURL(f), image = new Image()
+  useEffect(() => {
+    if (!file) { setDimensions(null); return }
+    setMessage(''); setError(''); setDimensions(null)
+    const url = URL.createObjectURL(file), image = new Image()
     image.onload = () => { setDimensions({w:image.naturalWidth,h:image.naturalHeight}); setRatio(image.naturalWidth / image.naturalHeight); URL.revokeObjectURL(url) }
     image.onerror = () => { setError('This image could not be opened.'); URL.revokeObjectURL(url) }
     image.src = url
-  }
+    return () => URL.revokeObjectURL(url)
+  }, [file])
   const run = async () => {
     if (!file || !dimensions) return
     setBusy(true); setError(''); setMessage('')
@@ -154,7 +155,7 @@ function CgpaCalculator(){
     }
     setResult({sgpa:(points/credits).toFixed(2),credits,points})
   }
-  return <><p className="hint">Calculate credit-weighted SGPA using a 10-point grade scale. Check your university's grading rules before relying on the result.</p><div className="cgpa-table"><div className="cgpa-head"><span>Subject</span><span>Credits</span><span>Grade points</span><span/></div>{subjects.map(s=><div className="cgpa-row" key={s.id}><input aria-label="Subject name" value={s.name} onChange={e=>update(s.id,'name',e.target.value)} placeholder="Subject"/><input aria-label="Credits" type="number" min="0.1" step="0.5" value={s.credits} onChange={e=>update(s.id,'credits',e.target.value)}/><input aria-label="Grade points" type="number" min="0" max="10" step="0.1" value={s.grade} onChange={e=>update(s.id,'grade',e.target.value)}/><button className="icon-btn" aria-label="Remove subject" disabled={subjects.length===1} onClick={()=>setSubjects(v=>v.filter(x=>x.id!==s.id))}><Trash2 size={15}/></button></div>)}</div><button className="secondary" onClick={add}><Plus size={15}/> Add subject</button><button className="primary small" onClick={calculate}>Calculate SGPA</button>{error&&<p className="error">{error}</p>}{result&&<div className="result"><b>SGPA: {result.sgpa} / 10</b><p>{result.credits} total credits · {result.points.toFixed(2)} weighted grade points</p></div>}</>
+  return <><p className="hint">Enter subjects from all completed semesters to calculate credit-weighted CGPA on a 10-point scale. Check your university's grading rules before relying on the result.</p><div className="cgpa-table"><div className="cgpa-head"><span>Subject</span><span>Credits</span><span>Grade points</span><span/></div>{subjects.map(s=><div className="cgpa-row" key={s.id}><input aria-label="Subject name" value={s.name} onChange={e=>update(s.id,'name',e.target.value)} placeholder="Subject"/><input aria-label="Credits" type="number" min="0.1" step="0.5" value={s.credits} onChange={e=>update(s.id,'credits',e.target.value)}/><input aria-label="Grade points" type="number" min="0" max="10" step="0.1" value={s.grade} onChange={e=>update(s.id,'grade',e.target.value)}/><button className="icon-btn" aria-label="Remove subject" disabled={subjects.length===1} onClick={()=>setSubjects(v=>v.filter(x=>x.id!==s.id))}><Trash2 size={15}/></button></div>)}</div><button className="secondary" onClick={add}><Plus size={15}/> Add subject</button><button className="primary small" onClick={calculate}>Calculate CGPA</button>{error&&<p className="error">{error}</p>}{result&&<div className="result"><b>CGPA: {result.sgpa} / 10</b><p>{result.credits} total credits · {result.points.toFixed(2)} weighted grade points</p></div>}</>
 }
 export default function PhaseOneTool({id}:Props){
   if(id==='image-resize')return <ImageResizer/>
