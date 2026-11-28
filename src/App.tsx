@@ -1,6 +1,6 @@
 import {useMemo,useRef,useState} from 'react'
 import QRCode from 'qrcode'
-import { extractInstagramShortcode, findOwnedInstagramVideo } from './lib/instagram'
+import { extractInstagramShortcode } from './lib/instagram'
 import {Search,Zap,ShieldCheck,Sparkles,ArrowUpRight,Menu,X,FileText,Image,Video,Type,Code2,Calculator,BriefcaseBusiness,Wrench,QrCode,CaseSensitive,Braces,Binary,Percent,Receipt,CalendarDays,CreditCard,FileAudio,ImageDown,Heart,Upload,Download,LockKeyhole,Check} from 'lucide-react'
 type Tool={id:string;name:string;description:string;category:string;icon:any;badge?:string}
 const cats=[['All tools',Wrench],['PDF & Documents',FileText],['Image tools',Image],['Video & Audio',Video],['Text tools',Type],['Developer tools',Code2],['Calculators',Calculator],['Business tools',BriefcaseBusiness]] as const
@@ -27,7 +27,7 @@ const tools:Tool[]=[
 const number=(n:number)=>new Intl.NumberFormat('en-IN',{maximumFractionDigits:2}).format(n)
 function save(blob:Blob,name:string){const u=URL.createObjectURL(blob),a=document.createElement('a');a.href=u;a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(u),1200)}
 function ToolModal({tool,close}:{tool:Tool;close:()=>void}){
-const [text,T]=useState(''),[a,A]=useState(''),[b,B]=useState(''),[rate,R]=useState('18'),[dob,D]=useState(''),[out,O]=useState(''),[err,E]=useState(''),[qr,Q]=useState(''),[file,F]=useState<File|null>(null),[mode,M]=useState('add'),[copied,C]=useState(false),[igToken,IT]=useState(''),[igBusy,IB]=useState(false),[igMedia,IM]=useState<{media_url:string;permalink?:string}|null>(null);const input=useRef<HTMLInputElement>(null)
+const [text,T]=useState(''),[a,A]=useState(''),[b,B]=useState(''),[rate,R]=useState('18'),[dob,D]=useState(''),[out,O]=useState(''),[err,E]=useState(''),[qr,Q]=useState(''),[file,F]=useState<File|null>(null),[mode,M]=useState('add'),[copied,C]=useState(false),[igBusy,IB]=useState(false);const input=useRef<HTMLInputElement>(null)
 const run=(fn:()=>void)=>{E('');O('');try{fn()}catch(e){E(e instanceof Error?e.message:'Unable to process this input.')}}
 const field=(label:string,val:string,set:(v:string)=>void,ph='',type='text')=><label className="field-label">{label}<input type={type} value={val} onChange={e=>set(e.target.value)} placeholder={ph}/></label>
 const act=(label:string,fn:()=>void)=><button className="primary small" onClick={()=>run(fn)}>{label}<ArrowUpRight size={15}/></button>
