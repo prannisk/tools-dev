@@ -30,6 +30,15 @@ The key is read only by the Vercel serverless function and is never sent to the 
 
 The integration currently filters out formats that expose a separate audio stream (to avoid offering a silent MP4), allows only HTTPS media URLs from Instagram CDN domains, and enforces the existing 100 MB streaming cap. Private, deleted, age-restricted, region-restricted, login-only, unavailable, or unsupported Reels may fail. Quality/format availability is determined by the provider. Provider usage is subject to its current pricing, rate limits, acceptable-use policy and terms; review those before enabling the feature. Users must only download content they own or have permission to save and reuse. ALLTOOLS is not affiliated with Instagram or Meta.
 
+## Additional utilities
+- PDF to Word extracts selectable text into an editable DOCX; scanned/image-only PDFs require OCR and are not supported.
+- Merge PDF combines selected PDFs in selection order in the browser.
+- Video Compressor uses browser MediaRecorder and exports WebM; codec and audio-track support depend on the browser.
+- Invoice Maker creates a print-ready invoice; use the browser print dialog to save as PDF.
+- Unit Converter supports common length, weight, volume, and temperature units.
+- Hashtag Helper creates keyword-based hashtag suggestions locally; review tags for relevance before publishing.
+- Featured tools rotate with three slide indicators, manual navigation, and pause controls; focus and hover pause the carousel.
+
 ## Video to Audio
 - Select a local video/audio file.
 - Audio is decoded in the browser using Web Audio.
