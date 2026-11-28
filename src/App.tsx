@@ -16,7 +16,7 @@ const tools:Tool[]=[
 {id:'qr',name:'QR Code Generator',description:'Create a downloadable QR code from text or a URL.',category:'Business tools',icon:QrCode},
 {id:'image',name:'Image Compressor',description:'Resize and compress images locally in your browser.',category:'Image tools',icon:ImageDown},
 {id:'audio',name:'Video to Audio',description:'Extract audio from a local video and save it as WAV.',category:'Video & Audio',icon:FileAudio},
-{id:'instagram',name:'Instagram Reel Helper',description:'Open public Reels and use Instagram’s permitted download option.',category:'Video & Audio',icon:Video},
+{id:'instagram',name:'Instagram Reel Helper',description:'Download supported public Instagram Reels as MP4.',category:'Video & Audio',icon:Video},
 {id:'pdf',name:'PDF to Word',description:'Convert PDF documents into editable Word files.',category:'PDF & Documents',icon:FileText,badge:'Coming soon'},
 {id:'merge',name:'Merge PDF',description:'Combine multiple PDF documents into one file.',category:'PDF & Documents',icon:FileText,badge:'Coming soon'},
 {id:'compress-video',name:'Video Compressor',description:'Reduce video file size for easier sharing.',category:'Video & Audio',icon:Video,badge:'Coming soon'},
