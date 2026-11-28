@@ -31,7 +31,7 @@ async function metaGet(url: URL, token: string): Promise<any> {
 export async function findOwnedInstagramVideo(shortcode: string, tokenInput: string): Promise<MetaMedia> {
   const token = tokenInput.trim()
   if (!token || token.length < 20) throw new Error('Paste a valid Instagram access token from Meta.')
-  const me = await metaGet(new URL(GRAPH_BASE + '/' + API_VERSION + '/me?fields=user_id,username'), token)
+  const me = await metaGet(new URL(GRAPH_BASE + '/' + API_VERSION + '/me?fields=id,username'), token)
   const userId = me.user_id || me.id
   if (!userId) throw new Error('Meta did not return an Instagram account ID for this token.')
   let next: URL | null = new URL(GRAPH_BASE + '/' + API_VERSION + '/' + encodeURIComponent(userId) + '/media')
