@@ -22,7 +22,7 @@ describe('calculateGst', () => {
 describe('calculateEmi', () => {
   it('calculates EMI for an interest-bearing loan', () => {
     const result = calculateEmi(500000, 9, 60)
-    expect(result.emi).toBeCloseTo(10379.65, 1)
+    expect(result.emi).toBeCloseTo(10379.18, 1)
     expect(result.totalPayment).toBeCloseTo(result.emi * 60)
   })
   it('handles zero interest', () => expect(calculateEmi(1200, 0, 12).emi).toBe(100))
