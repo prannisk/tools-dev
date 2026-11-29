@@ -5,7 +5,7 @@ const saveText = (value:string,name:string) => { const blob=new Blob([value],{ty
 const csvParse = (s:string):string[][] => { const rows:string[][]=[];let row:string[]=[],cell='',quoted=false;for(let i=0;i<s.length;i++){const c=s[i];if(quoted){if(c==='"'&&s[i+1]==='"'){cell+='"';i++}else if(c==='"')quoted=false;else cell+=c}else if(c==='"'&&cell==='')quoted=true;else if(c===','){row.push(cell);cell=''}else if(c==='\n'){row.push(cell.replace(/\r$/,''));rows.push(row);row=[];cell=''}else cell+=c}if(quoted)throw Error('CSV contains an unclosed quoted field.');if(cell.length||row.length){row.push(cell.replace(/\r$/,''));rows.push(row)}return rows.filter(r=>r.some(v=>v.length)) }
 const csvCell=(v:unknown)=>{const s=v==null?'':String(v);return /[",\r\n]/.test(s)?'"'+s.replace(/"/g,'""')+'"':s}
 function PhaseTwoTool({id}:Props){
- const [input,setInput]=useState(''),[output,setOutput]=useState(''),[error,setError]=useState('')
+ const [input,setInput]=useState(''),[output,setOutput]=useState(''),[error,setError]=useState(''),[a,setA]=useState(''),[b,setB]=useState('')
  const [count,setCount]=useState('10'),[length,setLength]=useState('20'),[symbols,setSymbols]=useState(true),[ambiguous,setAmbiguous]=useState(false),[caseSensitive,setCaseSensitive]=useState(false)
  const [flags,setFlags]=useState('g'),[pattern,setPattern]=useState(''),[stamp,setStamp]=useState(String(Math.floor(Date.now()/1000))),[date1,setDate1]=useState(new Date().toISOString().slice(0,10)),[date2,setDate2]=useState(new Date().toISOString().slice(0,10)),[color,setColor]=useState('#2563eb'),[number,setNumber]=useState('2026')
  const run=(fn:()=>string)=>{setError('');setOutput('');try{setOutput(fn())}catch(e){setError(e instanceof Error?e.message:'Could not process this input.')}}
