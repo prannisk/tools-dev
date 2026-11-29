@@ -50,7 +50,13 @@ const tools:Tool[]=[
 {id:'clean-text',name:'Whitespace Cleaner',description:'Clean extra spaces and blank lines from text.',category:'Text tools',icon:Type},
 {id:'find-replace',name:'Find & Replace',description:'Find text and replace it with another value.',category:'Text tools',icon:Type},
 {id:'lorem',name:'Lorem Ipsum Generator',description:'Generate placeholder text for layouts and mockups.',category:'Text tools',icon:FileText},
-{id:'text-sort',name:'Text Line Sorter',description:'Sort text lines alphabetically or numerically.',category:'Text tools',icon:TrendingUp}
+{id:'text-sort',name:'Text Line Sorter',description:'Sort text lines alphabetically or numerically.',category:'Text tools',icon:TrendingUp},
+{id:'discount',name:'Discount Calculator',description:'Calculate sale price and savings after a discount.',category:'Calculators',icon:Percent},
+{id:'tip',name:'Tip Calculator',description:'Calculate tip amount and total bill.',category:'Calculators',icon:Receipt},
+{id:'bmi',name:'BMI Calculator',description:'Estimate body mass index from height and weight.',category:'Calculators',icon:Calculator},
+{id:'date-difference',name:'Date Difference Calculator',description:'Find the number of days between two dates.',category:'Calculators',icon:CalendarDays},
+{id:'number-base',name:'Number Base Converter',description:'Convert integers between decimal, binary, octal and hexadecimal.',category:'Developer tools',icon:Binary},
+{id:'average',name:'Average Calculator',description:'Calculate mean, median and mode from a list of numbers.',category:'Calculators',icon:Calculator}
 ]
 const number=(n:number)=>new Intl.NumberFormat('en-IN',{maximumFractionDigits:2}).format(n)
 function save(blob:Blob,name:string){const u=URL.createObjectURL(blob),a=document.createElement('a');a.href=u;a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(u),1200)}
