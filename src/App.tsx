@@ -45,7 +45,12 @@ const tools:Tool[]=[
 {id:'color',name:'Color Converter',description:'Convert HEX, RGB and HSL color values.',category:'Developer tools',icon:Sun},
 {id:'regex',name:'Regex Tester',description:'Test regular expressions against sample text.',category:'Developer tools',icon:Code2},
 {id:'html-entities',name:'HTML Entity Encoder',description:'Encode special characters or decode HTML entities.',category:'Developer tools',icon:FileText},
-{id:'roman',name:'Roman Numeral Converter',description:'Convert whole numbers to Roman numerals and back.',category:'Calculators',icon:Calculator}
+{id:'roman',name:'Roman Numeral Converter',description:'Convert whole numbers to Roman numerals and back.',category:'Calculators',icon:Calculator},
+{id:'reverse-text',name:'Text Reverser',description:'Reverse text by characters or words.',category:'Text tools',icon:Type},
+{id:'clean-text',name:'Whitespace Cleaner',description:'Clean extra spaces and blank lines from text.',category:'Text tools',icon:Type},
+{id:'find-replace',name:'Find & Replace',description:'Find text and replace it with another value.',category:'Text tools',icon:Type},
+{id:'lorem',name:'Lorem Ipsum Generator',description:'Generate placeholder text for layouts and mockups.',category:'Text tools',icon:FileText},
+{id:'text-sort',name:'Text Line Sorter',description:'Sort text lines alphabetically or numerically.',category:'Text tools',icon:TrendingUp}
 ]
 const number=(n:number)=>new Intl.NumberFormat('en-IN',{maximumFractionDigits:2}).format(n)
 function save(blob:Blob,name:string){const u=URL.createObjectURL(blob),a=document.createElement('a');a.href=u;a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(u),1200)}
