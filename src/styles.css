@@ -213,3 +213,15 @@
 @keyframes tile-spiral{to{transform:rotate(360deg)}}
 @keyframes tile-spiral-reverse{to{transform:rotate(-360deg)}}
 @media(prefers-reduced-motion:reduce){.art-grid div:before,.art-grid div:after,.feature-art-window:before,.feature-art-window:after{animation:none!important}}
+
+
+/* NammaTools: animated spiral detail on EVERY tool card in every category */
+.tool-card{position:relative;isolation:isolate;overflow:hidden}
+.tool-card>*{position:relative;z-index:2}
+.tool-card:before{z-index:1!important;inset:0!important;opacity:.52!important;background:conic-gradient(from 0deg at 82% 18%,transparent 0deg 35deg,#a78bfa30 58deg,transparent 82deg 150deg,#55d8cc28 176deg,transparent 205deg 275deg,#a78bfa24 302deg,transparent 330deg),radial-gradient(ellipse at 0% 0%,#9b82ed24,transparent 54%),radial-gradient(ellipse at 100% 100%,#4dd6c418,transparent 48%)!important;animation:tool-card-spiral 22s linear infinite}
+.tool-card:after{z-index:1!important;opacity:.3!important;top:-75%;left:-55%;width:110%;height:250%;background:repeating-conic-gradient(from 0deg at 78% 28%,transparent 0deg 18deg,#70d9d02b 21deg 23deg,transparent 27deg 46deg,#b49aff2b 49deg 51deg,transparent 55deg 90deg)!important;-webkit-mask:radial-gradient(ellipse at 78% 28%,transparent 0 24%,#000 25% 26%,transparent 27% 40%,#000 41% 42%,transparent 43%);mask:radial-gradient(ellipse at 78% 28%,transparent 0 24%,#000 25% 26%,transparent 27% 40%,#000 41% 42%,transparent 43%);animation:tool-card-spiral-reverse 30s linear infinite!important}
+@keyframes tool-card-spiral{to{filter:hue-rotate(35deg)}}
+@keyframes tool-card-spiral-reverse{to{transform:rotate(-360deg)}}
+.theme-light .tool-card:before{opacity:.3!important}
+.theme-light .tool-card:after{opacity:.2!important}
+@media(prefers-reduced-motion:reduce){.tool-card:before,.tool-card:after{animation:none!important}}
