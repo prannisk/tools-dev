@@ -225,3 +225,16 @@
 .theme-light .tool-card:before{opacity:.3!important}
 .theme-light .tool-card:after{opacity:.2!important}
 @media(prefers-reduced-motion:reduce){.tool-card:before,.tool-card:after{animation:none!important}}
+
+
+/* Visible curved orbit lines on every tool card (not a color wash) */
+.tool-card{position:relative;isolation:isolate;overflow:hidden}
+.tool-card:before,.tool-card:after{content:"";position:absolute;pointer-events:none;z-index:1;border-radius:50%;width:190px;height:190px;right:-94px;top:-94px;left:auto;bottom:auto;transform-origin:center}
+.tool-card:before{opacity:.72!important;background:transparent!important;border:1.5px solid #9b82ed55;box-shadow:0 0 0 12px transparent,0 0 0 13.5px #55d8cc4d,0 0 0 27px transparent,0 0 0 28.5px #9b82ed38;clip-path:inset(0 0 0 0);animation:card-orbit-one 13s linear infinite!important}
+.tool-card:after{opacity:.78!important;top:-72px;right:-72px;left:auto;width:146px;height:146px;background:transparent!important;border:1.5px dashed #55d8cc88;box-shadow:0 0 0 16px transparent,0 0 0 17px #9b82ed55;animation:card-orbit-two 9s linear infinite!important}
+.tool-card>*{position:relative;z-index:2}
+@keyframes card-orbit-one{to{transform:rotate(360deg)}}
+@keyframes card-orbit-two{to{transform:rotate(-360deg)}}
+.theme-light .tool-card:before{border-color:#8064d966;box-shadow:0 0 0 12px transparent,0 0 0 13.5px #159e9180,0 0 0 27px transparent,0 0 0 28.5px #8064d955;opacity:.8!important}
+.theme-light .tool-card:after{border-color:#159e91a6;box-shadow:0 0 0 16px transparent,0 0 0 17px #8064d977;opacity:.82!important}
+@media(prefers-reduced-motion:reduce){.tool-card:before,.tool-card:after{animation:none!important}}
