@@ -277,3 +277,10 @@
 .theme-light .tool-card:before{opacity:.55!important}
 .theme-light .tool-card:after{opacity:.42!important}
 @media(prefers-reduced-motion:reduce){.tool-card:before,.tool-card:after{animation:none!important}}
+
+
+/* Lower the visibility of the fine flowing card curves */
+.tool-card:before{opacity:.22!important}
+.tool-card:after{opacity:.16!important}
+.theme-light .tool-card:before{opacity:.18!important}
+.theme-light .tool-card:after{opacity:.13!important}
