@@ -292,3 +292,17 @@
 .theme-light .feature-visual .eyebrow{color:#7860c8}
 .theme-light .feature-visual .primary{color:#fff}
 .theme-light .feature-dots{background:#e8edf7}
+
+
+/* Fix featured carousel contrast: explicit theme-aware copy and artwork surfaces */
+.theme-light .feature-visual{color:#20283a!important;background:radial-gradient(circle at 78% 45%,#9a5de822,transparent 36%),linear-gradient(120deg,#ffffff 0%,#f0f2ff 58%,#e8f8f6 100%)!important}
+.theme-light .feature-copy h2{color:#20283a!important;text-shadow:none!important}
+.theme-light .feature-copy p{color:#586579!important}
+.theme-light .feature-visual .eyebrow{color:#7860c8!important}
+.theme-light .feature-visual:after{border-color:#7c6acb22!important;background:linear-gradient(145deg,#ffffffaa,#e9f1ff88)!important;box-shadow:0 18px 50px #7784a522!important}
+.theme-light .feature-art-window{border-color:#a7afd866!important;background:linear-gradient(145deg,#ffffffdd,#edf3ffcc)!important;box-shadow:0 18px 45px #7784a522!important}
+.theme-light .feature-art-top{color:#586579!important}
+.theme-light .feature-art-center{color:#8064d9!important;text-shadow:0 0 18px #9b82ed33!important}
+.theme-light .feature-art-lines i{background:#8794aa55!important}
+.theme-light .feature-art-chip{background:#ffffff!important;color:#4e477c!important;border-color:#a7afd866!important;box-shadow:0 5px 16px #7784a522!important}
+.theme-light .feature-dots{background:#e8edf7!important}
