@@ -190,3 +190,12 @@
 @keyframes swirl-rotate-reverse{to{transform:rotate(-360deg)}}
 @media(max-width:760px){.page:before{width:125vw;top:210px;right:-62%;opacity:.22}.page:after{width:105vw;top:570px;left:-58%;opacity:.14}}
 @media(prefers-reduced-motion:reduce){.page:before,.page:after{animation:none!important}}
+
+/* Featured illustration: animated orbital swirls contained inside the artwork window */
+.feature-art-window{isolation:isolate;overflow:hidden}
+.feature-art-window:before,.feature-art-window:after{content:"";position:absolute;z-index:0;pointer-events:none;left:50%;top:50%;width:150%;aspect-ratio:1;border-radius:50%;transform:translate(-50%,-50%);background:conic-gradient(from 0deg,transparent 0deg 48deg,#9b82ed66 65deg,transparent 83deg 170deg,#55d8cc66 190deg,transparent 214deg 290deg,#b69aff55 310deg,transparent 330deg);-webkit-mask:radial-gradient(closest-side,transparent 70%,#000 71% 72%,transparent 73% 80%,#000 81% 82%,transparent 83%);mask:radial-gradient(closest-side,transparent 70%,#000 71% 72%,transparent 73% 80%,#000 81% 82%,transparent 83%);animation:feature-window-swirl 18s linear infinite}
+.feature-art-window:after{width:125%;opacity:.65;animation:feature-window-swirl-reverse 25s linear infinite}
+.feature-art-top,.feature-art-center,.feature-art-lines,.feature-art-chip{position:relative;z-index:1}
+@keyframes feature-window-swirl{to{transform:translate(-50%,-50%) rotate(360deg)}}
+@keyframes feature-window-swirl-reverse{to{transform:translate(-50%,-50%) rotate(-360deg)}}
+@media(prefers-reduced-motion:reduce){.feature-art-window:before,.feature-art-window:after{animation:none!important}}
