@@ -284,3 +284,11 @@
 .tool-card:after{opacity:.16!important}
 .theme-light .tool-card:before{opacity:.18!important}
 .theme-light .tool-card:after{opacity:.13!important}
+
+/* Featured tool panel follows the selected site theme */
+.theme-dark .feature-visual{background:radial-gradient(circle at 78% 45%,#9a5de844,transparent 35%),linear-gradient(120deg,#101a30,#202044);color:#f5f7ff}
+.theme-light .feature-visual{background:radial-gradient(circle at 78% 45%,#9a5de826,transparent 36%),linear-gradient(120deg,#ffffff,#edf2ff 58%,#e8f8f6);color:#20283a}
+.theme-light .feature-copy p{color:#586579}
+.theme-light .feature-visual .eyebrow{color:#7860c8}
+.theme-light .feature-visual .primary{color:#fff}
+.theme-light .feature-dots{background:#e8edf7}
