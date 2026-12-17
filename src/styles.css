@@ -238,3 +238,16 @@
 .theme-light .tool-card:before{border-color:#8064d966;box-shadow:0 0 0 12px transparent,0 0 0 13.5px #159e9180,0 0 0 27px transparent,0 0 0 28.5px #8064d955;opacity:.8!important}
 .theme-light .tool-card:after{border-color:#159e91a6;box-shadow:0 0 0 16px transparent,0 0 0 17px #8064d977;opacity:.82!important}
 @media(prefers-reduced-motion:reduce){.tool-card:before,.tool-card:after{animation:none!important}}
+
+
+/* Refined card motion: tiny, thin curved strokes drifting independently */
+.tool-card{position:relative;isolation:isolate;overflow:hidden}
+.tool-card:before,.tool-card:after{content:"";position:absolute;z-index:1;pointer-events:none;border-radius:50%;background:transparent;box-shadow:none}
+.tool-card:before{width:88px;height:46px;right:-19px;top:24px;border-top:1px solid #9b82ed75;border-right:1px solid #55d8cc70;transform:rotate(-24deg);animation:tiny-curve-drift-a 10s ease-in-out infinite alternate!important;opacity:.8!important}
+.tool-card:after{width:58px;height:34px;left:-13px;bottom:45px;border-bottom:1px solid #55d8cc80;border-left:1px solid #a78bfa70;transform:rotate(22deg);animation:tiny-curve-drift-b 13s ease-in-out infinite alternate!important;opacity:.75!important}
+.tool-card>*{position:relative;z-index:2}
+@keyframes tiny-curve-drift-a{0%{translate:0 0;rotate:-8deg}50%{translate:-10px 8px;rotate:8deg}100%{translate:-3px 16px;rotate:-3deg}}
+@keyframes tiny-curve-drift-b{0%{translate:0 0;rotate:5deg}50%{translate:12px -7px;rotate:-9deg}100%{translate:5px -14px;rotate:4deg}}
+.theme-light .tool-card:before{border-top-color:#8064d988;border-right-color:#159e9180;opacity:.8!important}
+.theme-light .tool-card:after{border-bottom-color:#159e9190;border-left-color:#8064d988;opacity:.8!important}
+@media(prefers-reduced-motion:reduce){.tool-card:before,.tool-card:after{animation:none!important}}
