@@ -264,3 +264,16 @@
 .theme-light .tool-card:before{opacity:.95!important}
 .theme-light .tool-card:after{opacity:.85!important}
 @media(prefers-reduced-motion:reduce){.tool-card:before,.tool-card:after{animation:none!important}}
+
+
+/* FINAL: only fine flowing curved lines inside tool cards — no rings, corner arcs or colour panels */
+.tool-card{position:relative;isolation:isolate;overflow:hidden}
+.tool-card:before,.tool-card:after{content:"";position:absolute!important;z-index:1!important;pointer-events:none;inset:0!important;width:auto!important;height:auto!important;top:0!important;right:0!important;bottom:0!important;left:0!important;border:0!important;border-radius:inherit!important;box-shadow:none!important;clip-path:none!important;transform:none}
+.tool-card:before{opacity:.62!important;background-color:transparent!important;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 340 220' preserveAspectRatio='none'%3E%3Cpath d='M-30 62 C45 5 92 125 165 73 S270 18 370 82' fill='none' stroke='%239b82ed' stroke-width='0.8' stroke-linecap='round'/%3E%3Cpath d='M-30 94 C48 38 100 158 180 105 S285 53 370 116' fill='none' stroke='%2355cfc4' stroke-width='0.7' stroke-linecap='round'/%3E%3C/svg%3E")!important;background-repeat:no-repeat!important;background-size:115% 100%!important;background-position:0 0!important;animation:tool-curves-flow-a 16s ease-in-out infinite alternate!important}
+.tool-card:after{opacity:.48!important;background-color:transparent!important;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 340 220' preserveAspectRatio='none'%3E%3Cpath d='M-20 170 C60 105 115 225 195 163 S295 115 365 170' fill='none' stroke='%2355cfc4' stroke-width='0.75' stroke-linecap='round'/%3E%3Cpath d='M-25 198 C55 132 122 250 205 190 S300 142 370 198' fill='none' stroke='%23a78bfa' stroke-width='0.7' stroke-linecap='round'/%3E%3C/svg%3E")!important;background-repeat:no-repeat!important;background-size:112% 100%!important;background-position:100% 0!important;animation:tool-curves-flow-b 20s ease-in-out infinite alternate!important}
+.tool-card>*{position:relative;z-index:2}
+@keyframes tool-curves-flow-a{from{background-position:-12px 0;transform:translateX(-2px)}to{background-position:12px 0;transform:translateX(3px)}}
+@keyframes tool-curves-flow-b{from{background-position:12px 0;transform:translateX(3px)}to{background-position:-12px 0;transform:translateX(-3px)}}
+.theme-light .tool-card:before{opacity:.55!important}
+.theme-light .tool-card:after{opacity:.42!important}
+@media(prefers-reduced-motion:reduce){.tool-card:before,.tool-card:after{animation:none!important}}
