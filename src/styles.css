@@ -178,3 +178,15 @@
 .theme-light .tool-card:before{opacity:.32;background:radial-gradient(ellipse at 0% 0%,#9274e51a,transparent 54%),radial-gradient(ellipse at 100% 100%,#35bca512,transparent 48%)}
 .theme-light .tool-card:hover{box-shadow:0 16px 38px #4b57951a,0 0 0 1px #9274e51c}
 @media(prefers-reduced-motion:reduce){.shell:before,.art-card,.float,.art-grid div,.banner:after{animation:none!important}.tool-card,.tool-card:before,.tool-card:after,.tool-card .tool-icon,.search{transition:none!important}.tool-card:hover{transform:none}}
+
+
+/* Soft animated orbital swirl lines across the homepage backdrop */
+.page{position:relative;isolation:isolate}
+.page:before,.page:after{content:"";position:absolute;z-index:-1;pointer-events:none;border-radius:50%;aspect-ratio:1;mix-blend-mode:screen}
+.page:before{width:min(76vw,760px);top:145px;right:-34%;opacity:.34;background:conic-gradient(from 18deg,transparent 0deg 32deg,#9b82ed55 42deg,transparent 53deg 112deg,#58d9cf45 126deg,transparent 140deg 218deg,#9b82ed38 232deg,transparent 246deg 360deg);-webkit-mask:radial-gradient(closest-side,transparent 67%,#000 67.4% 67.8%,transparent 68.2% 76%,#000 76.4% 76.8%,transparent 77.2%);mask:radial-gradient(closest-side,transparent 67%,#000 67.4% 67.8%,transparent 68.2% 76%,#000 76.4% 76.8%,transparent 77.2%);animation:swirl-rotate 48s linear infinite}
+.page:after{width:min(58vw,560px);top:410px;left:-31%;opacity:.2;background:conic-gradient(from 205deg,transparent 0deg 48deg,#54d6c455 60deg,transparent 72deg 176deg,#a78bfa44 190deg,transparent 205deg 360deg);-webkit-mask:radial-gradient(closest-side,transparent 69%,#000 69.5% 70%,transparent 70.5% 82%,#000 82.5% 83%,transparent 83.5%);mask:radial-gradient(closest-side,transparent 69%,#000 69.5% 70%,transparent 70.5% 82%,#000 82.5% 83%,transparent 83.5%);animation:swirl-rotate-reverse 64s linear infinite}
+.theme-light .page:before,.theme-light .page:after{mix-blend-mode:multiply;opacity:.17}
+@keyframes swirl-rotate{to{transform:rotate(360deg)}}
+@keyframes swirl-rotate-reverse{to{transform:rotate(-360deg)}}
+@media(max-width:760px){.page:before{width:125vw;top:210px;right:-62%;opacity:.22}.page:after{width:105vw;top:570px;left:-58%;opacity:.14}}
+@media(prefers-reduced-motion:reduce){.page:before,.page:after{animation:none!important}}
