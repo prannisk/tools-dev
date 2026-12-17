@@ -199,3 +199,17 @@
 @keyframes feature-window-swirl{to{transform:translate(-50%,-50%) rotate(360deg)}}
 @keyframes feature-window-swirl-reverse{to{transform:translate(-50%,-50%) rotate(-360deg)}}
 @media(prefers-reduced-motion:reduce){.feature-art-window:before,.feature-art-window:after{animation:none!important}}
+
+
+/* Make the swirl effect clearly visible inside EVERY hero tile and the featured artwork panel */
+.art-grid div{position:relative;isolation:isolate;overflow:hidden}
+.art-grid div:before,.art-grid div:after{content:"";position:absolute;inset:-38%;z-index:0;pointer-events:none;border-radius:50%;background:conic-gradient(from 0deg,transparent 0 34deg,#b49aff 52deg,transparent 78deg 150deg,#58e0d1 174deg,transparent 202deg 270deg,#b49aff 294deg,transparent 320deg);-webkit-mask:repeating-radial-gradient(circle,transparent 0 10px,#000 11px 12px,transparent 13px 19px);mask:repeating-radial-gradient(circle,transparent 0 10px,#000 11px 12px,transparent 13px 19px);opacity:.58;animation:tile-spiral 8s linear infinite}
+.art-grid div:after{inset:-55%;opacity:.32;filter:blur(1px);animation:tile-spiral-reverse 12s linear infinite}
+.art-grid div svg{position:relative;z-index:1;filter:drop-shadow(0 0 7px #b9a2ff88)}
+.feature-art-window{position:relative;isolation:isolate;overflow:hidden}
+.feature-art-window:before,.feature-art-window:after{content:"";position:absolute;z-index:1;pointer-events:none;left:50%;top:50%;width:155%;aspect-ratio:1;border-radius:50%;transform:translate(-50%,-50%);background:repeating-conic-gradient(from 0deg,transparent 0deg 24deg,#b49affaa 27deg 30deg,transparent 34deg 56deg,#58e0d1aa 59deg 62deg,transparent 66deg 90deg);-webkit-mask:radial-gradient(closest-side,transparent 48%,#000 50% 51%,transparent 53% 65%,#000 67% 69%,transparent 71%);mask:radial-gradient(closest-side,transparent 48%,#000 50% 51%,transparent 53% 65%,#000 67% 69%,transparent 71%);opacity:.55;animation:feature-window-swirl 14s linear infinite}
+.feature-art-window:after{width:125%;opacity:.38;filter:blur(.4px);animation:feature-window-swirl-reverse 19s linear infinite}
+.feature-art-top,.feature-art-center,.feature-art-lines,.feature-art-chip{position:relative;z-index:2}
+@keyframes tile-spiral{to{transform:rotate(360deg)}}
+@keyframes tile-spiral-reverse{to{transform:rotate(-360deg)}}
+@media(prefers-reduced-motion:reduce){.art-grid div:before,.art-grid div:after,.feature-art-window:before,.feature-art-window:after{animation:none!important}}
