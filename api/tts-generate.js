@@ -2,7 +2,7 @@ export default async function handler(req, res) {
   if (req.method !== 'POST') return res.status(405).json({ error: 'Method not allowed' });
   const { provider, text, voice, style, format = 'MP3' } = req.body || {};
   if (typeof text !== 'string' || !text.trim()) return res.status(400).json({ error: 'Enter text to generate speech.' });
-  if (text.length > 5000) return res.status(413).json({ error: 'Text is limited to 5,000 characters per generation.' });
+  if (text.length > 3000) return res.status(413).json({ error: 'Text is limited to 3,000 characters per generation.' });
   try {
     if (provider === 'murf') {
       if (!process.env.MURF_API_KEY) return res.status(503).json({ error: 'Murf is not configured. Add MURF_API_KEY in Vercel.' });
@@ -10,7 +10,7 @@ export default async function handler(req, res) {
       const upstream = await fetch('https://api.murf.ai/v1/speech/generate', {
         method: 'POST',
         headers: { 'api-key': process.env.MURF_API_KEY, 'Content-Type': 'application/json' },
-        body: JSON.stringify({ text: text.trim(), voiceId: voice, locale: 'ta-IN', format: format === 'WAV' ? 'WAV' : 'MP3', encodeAsBase64: true })
+        body: JSON.stringify({ text: text.trim(), voiceId: voice, locale: 'ta-IN', modelVersion: 'GEN3', format: format === 'WAV' ? 'WAV' : 'MP3', encodeAsBase64: true })
       });
       const data = await upstream.json();
       if (!upstream.ok) return res.status(upstream.status).json({ error: data?.message || data?.error || 'Murf speech generation failed.' });
