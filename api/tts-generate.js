@@ -52,7 +52,7 @@ export default async function handler(req, res) {
         return res.status(200).send(audio);
       }
       // Gemini commonly returns raw 24 kHz PCM. Wrap it as a valid WAV file.
-      const sampleRate = Number((mime.match(/rate=(\\d+)/) || [])[1]) || 24000;
+      const sampleRate = Number((mime.match(/rate=(\d+)/) || [])[1]) || 24000;
       const wavHeader = Buffer.alloc(44);
       wavHeader.write('RIFF', 0); wavHeader.writeUInt32LE(36 + audio.length, 4); wavHeader.write('WAVE', 8);
       wavHeader.write('fmt ', 12); wavHeader.writeUInt32LE(16, 16); wavHeader.writeUInt16LE(1, 20);
