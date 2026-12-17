@@ -113,3 +113,30 @@
 .theme-light .feature-art-chip{background:#fff;color:#58469b;border-color:#e4def6}
 @media(max-width:760px){.feature-art{flex-basis:34%;height:140px;margin-right:0}.feature-art-window{width:90%;padding:8px}.feature-art-chip{right:-4px;bottom:14px;font-size:7px;padding:6px 7px}.feature-art-top{font-size:6px}}
 @media(max-width:430px){.feature-visual{gap:8px}.feature-copy{max-width:62%}.feature-art{flex-basis:36%;height:122px}.feature-art-center svg{width:48px;height:48px}}
+
+/* Single-tool welcome spotlight */
+.spotlight-backdrop{position:fixed;inset:0;z-index:1000;display:grid;place-items:center;padding:22px;background:rgba(4,8,18,.82);backdrop-filter:blur(13px);animation:spotlightFade .28s ease both}
+.spotlight-card{position:relative;isolation:isolate;overflow:hidden;width:min(100%,520px);min-height:560px;padding:34px 34px 27px;border:1px solid #ffffff20;border-radius:30px;text-align:center;background:radial-gradient(ellipse at 50% 25%,#7051c94a,transparent 48%),radial-gradient(ellipse at 90% 85%,#16a6a044,transparent 38%),linear-gradient(145deg,#18243a 0%,#101827 58%,#111c2b 100%);box-shadow:0 35px 100px #0009;animation:spotlightRise .42s cubic-bezier(.2,.8,.2,1) both}
+.spotlight-card:before{content:"";position:absolute;inset:0;z-index:-1;opacity:.23;background-image:radial-gradient(#b7c8ff 1px,transparent 1px);background-size:25px 25px;mask-image:linear-gradient(to bottom,black,transparent 75%)}
+.spotlight-close{position:absolute;top:17px;right:17px;width:42px;height:42px;display:grid;place-items:center;border:1px solid #ffffff22;border-radius:50%;background:#ffffff12;color:#f2f4ff;transition:.2s}
+.spotlight-close:hover{background:#ffffff25;transform:rotate(90deg)}
+.spotlight-kicker{display:inline-flex;align-items:center;gap:8px;padding:9px 14px;border:1px solid #bba6ff55;border-radius:99px;background:#a78bfa18;color:#d4c7ff;font-size:10px;font-weight:850;letter-spacing:1.7px}
+.spotlight-orbit{position:relative;width:190px;height:190px;margin:35px auto 23px;display:grid;place-items:center;border:1px solid #b9a6ff35;border-radius:50%;background:radial-gradient(circle,#a78bfa25 0%,#74e2dc0c 55%,transparent 70%);box-shadow:0 0 65px #9878ff22,inset 0 0 40px #74e2dc10}
+.spotlight-orbit:before,.spotlight-orbit:after{content:"";position:absolute;inset:13px;border:1px dashed #a78bfa55;border-radius:50%;animation:spotlightSpin 24s linear infinite}
+.spotlight-orbit:after{inset:-9px;border-color:#74e2dc33;animation-direction:reverse;animation-duration:34s}
+.spotlight-icon{width:126px;height:126px;display:grid;place-items:center;border:1px solid #ffffff38;border-radius:34px;color:#d7ccff;background:linear-gradient(145deg,#8b72df55,#2ab9ad25);box-shadow:0 20px 55px #0006,0 0 35px #a78bfa30;transform:rotate(-7deg)}
+.spotlight-spark{position:absolute;color:#80e6d6;text-shadow:0 0 18px #80e6d6;font-size:28px}
+.spotlight-spark-one{top:14px;right:18px}.spotlight-spark-two{bottom:17px;left:12px;color:#d2bfff}
+.spotlight-eyebrow{margin:0 0 10px;color:#83dfd1;font-size:10px;font-weight:800;letter-spacing:2px}
+.spotlight-card h2{margin:0;color:#fff;font-size:clamp(27px,6vw,38px);letter-spacing:-1.2px;line-height:1.12}
+.spotlight-description{max-width:370px;min-height:46px;margin:14px auto 25px;color:#aebbd0;font-size:14px;line-height:1.65}
+.spotlight-open{width:min(100%,290px);min-height:54px;display:inline-flex;align-items:center;justify-content:center;gap:12px;border:0;border-radius:14px;background:linear-gradient(100deg,#9a7bf1,#5ecfc0);color:#111827;font-weight:850;font-size:14px;box-shadow:0 12px 32px #8c7be344;transition:transform .2s,box-shadow .2s}
+.spotlight-open:hover{transform:translateY(-3px);box-shadow:0 17px 38px #8c7be366}
+.spotlight-skip{display:block;margin:14px auto 0;padding:9px 12px;border:0;background:transparent;color:#9aa9bf;font-size:12px}
+.spotlight-skip:hover{color:#fff}
+.spotlight-brand{margin-top:25px;color:#8190a8;font-size:11px;font-weight:800;letter-spacing:.5px}
+@keyframes spotlightFade{from{opacity:0}to{opacity:1}}
+@keyframes spotlightRise{from{opacity:0;transform:translateY(18px) scale(.96)}to{opacity:1;transform:translateY(0) scale(1)}}
+@keyframes spotlightSpin{to{transform:rotate(360deg)}}
+@media(max-width:600px){.spotlight-backdrop{padding:14px}.spotlight-card{width:100%;min-height:0;padding:28px 22px 22px;border-radius:25px}.spotlight-orbit{width:158px;height:158px;margin:27px auto 20px}.spotlight-icon{width:108px;height:108px;border-radius:29px}.spotlight-icon svg{width:49px;height:49px}.spotlight-description{min-height:0;margin:12px auto 21px;font-size:13px}.spotlight-brand{margin-top:18px}}
+@media(prefers-reduced-motion:reduce){.spotlight-backdrop,.spotlight-card,.spotlight-orbit:before,.spotlight-orbit:after{animation:none}}
