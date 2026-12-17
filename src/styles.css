@@ -136,3 +136,151 @@
 @keyframes discovery-rise{from{opacity:0;transform:translateY(18px) scale(.97)}to{opacity:1;transform:translateY(0) scale(1)}}
 @media(max-width:520px){.discovery-backdrop{padding:16px}.discovery-card{padding:30px 22px 22px;border-radius:22px}.discovery-card h2{font-size:24px}.discovery-icon{width:74px;height:74px}}
 @media(prefers-reduced-motion:reduce){.discovery-backdrop,.discovery-card{animation:none}}
+
+
+/* Ambient animated homepage atmosphere — keeps the existing layout and popup unchanged */
+.shell{position:relative;isolation:isolate;overflow:clip}
+.shell:before,.shell:after{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none}
+.shell:before{opacity:.8;background:radial-gradient(ellipse 42% 34% at 12% 18%,#2dd4bf16,transparent 72%),radial-gradient(ellipse 38% 38% at 82% 22%,#9b7bff20,transparent 72%),radial-gradient(ellipse 42% 40% at 55% 88%,#3b82f612,transparent 72%);background-size:150% 150%;animation:ambient-drift 24s ease-in-out infinite alternate}
+.shell:after{opacity:.22;background-image:linear-gradient(#9b8bfa0b 1px,transparent 1px),linear-gradient(90deg,#9b8bfa0b 1px,transparent 1px);background-size:46px 46px;mask-image:linear-gradient(to bottom,black,transparent 88%)}
+.hero-art{perspective:900px}
+.art-card{animation:art-card-float 7s ease-in-out infinite;transform-origin:50% 50%;will-change:transform}
+.float{animation:float-chip 5.5s ease-in-out infinite}
+.f2{animation-delay:-2.4s}
+.art-grid div{transition:background .35s ease,border-color .35s ease,transform .35s ease}
+.art-grid div:nth-child(3n+1){animation:tile-glow 5s ease-in-out infinite}
+.art-grid div:nth-child(3n+2){animation:tile-glow 5s ease-in-out -1.7s infinite}
+.art-grid div:nth-child(3n){animation:tile-glow 5s ease-in-out -3.4s infinite}
+.search{transition:border-color .25s ease,box-shadow .25s ease,transform .25s ease}
+.search:focus-within{border-color:#9b82edaa;box-shadow:0 12px 38px #8b70df20,0 0 0 3px #9b82ed13;transform:translateY(-1px)}
+.section-head h2{position:relative}
+.section-head h2:after{content:"";display:block;width:34px;height:2px;margin-top:7px;border-radius:9px;background:linear-gradient(90deg,#9b82ed,#54d6c4);opacity:.8;transition:width .35s ease}
+.section:hover .section-head h2:after{width:62px}
+.tool-card{position:relative;isolation:isolate;overflow:hidden;transition:transform .28s cubic-bezier(.2,.7,.2,1),border-color .28s ease,box-shadow .28s ease,background .28s ease}
+.tool-card:before{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;opacity:.42;background:radial-gradient(ellipse at 0% 0%,#9b82ed24,transparent 54%),radial-gradient(ellipse at 100% 100%,#4dd6c418,transparent 48%);transition:opacity .3s ease}
+.tool-card:after{content:"";position:absolute;top:-70%;left:-85%;width:48%;height:240%;z-index:0;pointer-events:none;transform:rotate(22deg);background:linear-gradient(90deg,transparent,#ffffff0b,transparent);transition:left .75s cubic-bezier(.2,.7,.2,1)}
+.tool-card:hover{transform:translateY(-4px);box-shadow:0 16px 38px #0003,0 0 0 1px #9b82ed18}
+.tool-card:hover:before{opacity:.95}
+.tool-card:hover:after{left:145%}
+.tool-card .tool-icon{transition:transform .3s ease,box-shadow .3s ease,background .3s ease}
+.tool-card:hover .tool-icon{transform:translateY(-2px) rotate(-4deg);box-shadow:0 7px 20px #9b82ed24}
+.tool-card .card-bottom button{transition:gap .2s ease,color .2s ease}
+.tool-card:hover .card-bottom button{gap:9px}
+.banner{position:relative;overflow:hidden}
+.banner:after{content:"";position:absolute;width:190px;height:190px;right:8%;top:-125px;border-radius:50%;border:1px solid #bba9ff26;box-shadow:0 0 0 22px #bba9ff08,0 0 0 45px #bba9ff05;pointer-events:none;animation:banner-orbit 12s linear infinite}
+@keyframes ambient-drift{0%{background-position:0% 0%;transform:scale(1)}50%{background-position:100% 55%;transform:scale(1.05)}100%{background-position:20% 100%;transform:scale(1.02)}}
+@keyframes art-card-float{0%,100%{transform:rotate(-5deg) translateY(0)}50%{transform:rotate(-3deg) translateY(-9px)}}
+@keyframes float-chip{0%,100%{translate:0 0}50%{translate:0 -7px}}
+@keyframes tile-glow{0%,100%{filter:brightness(1)}50%{filter:brightness(1.3)}}
+@keyframes banner-orbit{to{transform:rotate(360deg)}}
+.theme-light .shell:before{opacity:.62;background:radial-gradient(ellipse 42% 34% at 12% 18%,#35bca51a,transparent 72%),radial-gradient(ellipse 38% 38% at 82% 22%,#9274e51c,transparent 72%),radial-gradient(ellipse 42% 40% at 55% 88%,#4b8fe710,transparent 72%)}
+.theme-light .shell:after{opacity:.28;background-image:linear-gradient(#7d6ad50b 1px,transparent 1px),linear-gradient(90deg,#7d6ad50b 1px,transparent 1px)}
+.theme-light .tool-card:before{opacity:.32;background:radial-gradient(ellipse at 0% 0%,#9274e51a,transparent 54%),radial-gradient(ellipse at 100% 100%,#35bca512,transparent 48%)}
+.theme-light .tool-card:hover{box-shadow:0 16px 38px #4b57951a,0 0 0 1px #9274e51c}
+@media(prefers-reduced-motion:reduce){.shell:before,.art-card,.float,.art-grid div,.banner:after{animation:none!important}.tool-card,.tool-card:before,.tool-card:after,.tool-card .tool-icon,.search{transition:none!important}.tool-card:hover{transform:none}}
+
+
+/* Soft animated orbital swirl lines across the homepage backdrop */
+.page{position:relative;isolation:isolate}
+.page:before,.page:after{content:"";position:absolute;z-index:-1;pointer-events:none;border-radius:50%;aspect-ratio:1;mix-blend-mode:screen}
+.page:before{width:min(76vw,760px);top:145px;right:-34%;opacity:.34;background:conic-gradient(from 18deg,transparent 0deg 32deg,#9b82ed55 42deg,transparent 53deg 112deg,#58d9cf45 126deg,transparent 140deg 218deg,#9b82ed38 232deg,transparent 246deg 360deg);-webkit-mask:radial-gradient(closest-side,transparent 67%,#000 67.4% 67.8%,transparent 68.2% 76%,#000 76.4% 76.8%,transparent 77.2%);mask:radial-gradient(closest-side,transparent 67%,#000 67.4% 67.8%,transparent 68.2% 76%,#000 76.4% 76.8%,transparent 77.2%);animation:swirl-rotate 48s linear infinite}
+.page:after{width:min(58vw,560px);top:410px;left:-31%;opacity:.2;background:conic-gradient(from 205deg,transparent 0deg 48deg,#54d6c455 60deg,transparent 72deg 176deg,#a78bfa44 190deg,transparent 205deg 360deg);-webkit-mask:radial-gradient(closest-side,transparent 69%,#000 69.5% 70%,transparent 70.5% 82%,#000 82.5% 83%,transparent 83.5%);mask:radial-gradient(closest-side,transparent 69%,#000 69.5% 70%,transparent 70.5% 82%,#000 82.5% 83%,transparent 83.5%);animation:swirl-rotate-reverse 64s linear infinite}
+.theme-light .page:before,.theme-light .page:after{mix-blend-mode:multiply;opacity:.17}
+@keyframes swirl-rotate{to{transform:rotate(360deg)}}
+@keyframes swirl-rotate-reverse{to{transform:rotate(-360deg)}}
+@media(max-width:760px){.page:before{width:125vw;top:210px;right:-62%;opacity:.22}.page:after{width:105vw;top:570px;left:-58%;opacity:.14}}
+@media(prefers-reduced-motion:reduce){.page:before,.page:after{animation:none!important}}
+
+/* Featured illustration: animated orbital swirls contained inside the artwork window */
+.feature-art-window{isolation:isolate;overflow:hidden}
+.feature-art-window:before,.feature-art-window:after{content:"";position:absolute;z-index:0;pointer-events:none;left:50%;top:50%;width:150%;aspect-ratio:1;border-radius:50%;transform:translate(-50%,-50%);background:conic-gradient(from 0deg,transparent 0deg 48deg,#9b82ed66 65deg,transparent 83deg 170deg,#55d8cc66 190deg,transparent 214deg 290deg,#b69aff55 310deg,transparent 330deg);-webkit-mask:radial-gradient(closest-side,transparent 70%,#000 71% 72%,transparent 73% 80%,#000 81% 82%,transparent 83%);mask:radial-gradient(closest-side,transparent 70%,#000 71% 72%,transparent 73% 80%,#000 81% 82%,transparent 83%);animation:feature-window-swirl 18s linear infinite}
+.feature-art-window:after{width:125%;opacity:.65;animation:feature-window-swirl-reverse 25s linear infinite}
+.feature-art-top,.feature-art-center,.feature-art-lines,.feature-art-chip{position:relative;z-index:1}
+@keyframes feature-window-swirl{to{transform:translate(-50%,-50%) rotate(360deg)}}
+@keyframes feature-window-swirl-reverse{to{transform:translate(-50%,-50%) rotate(-360deg)}}
+@media(prefers-reduced-motion:reduce){.feature-art-window:before,.feature-art-window:after{animation:none!important}}
+
+
+/* Make the swirl effect clearly visible inside EVERY hero tile and the featured artwork panel */
+.art-grid div{position:relative;isolation:isolate;overflow:hidden}
+.art-grid div:before,.art-grid div:after{content:"";position:absolute;inset:-38%;z-index:0;pointer-events:none;border-radius:50%;background:conic-gradient(from 0deg,transparent 0 34deg,#b49aff 52deg,transparent 78deg 150deg,#58e0d1 174deg,transparent 202deg 270deg,#b49aff 294deg,transparent 320deg);-webkit-mask:repeating-radial-gradient(circle,transparent 0 10px,#000 11px 12px,transparent 13px 19px);mask:repeating-radial-gradient(circle,transparent 0 10px,#000 11px 12px,transparent 13px 19px);opacity:.58;animation:tile-spiral 8s linear infinite}
+.art-grid div:after{inset:-55%;opacity:.32;filter:blur(1px);animation:tile-spiral-reverse 12s linear infinite}
+.art-grid div svg{position:relative;z-index:1;filter:drop-shadow(0 0 7px #b9a2ff88)}
+.feature-art-window{position:relative;isolation:isolate;overflow:hidden}
+.feature-art-window:before,.feature-art-window:after{content:"";position:absolute;z-index:1;pointer-events:none;left:50%;top:50%;width:155%;aspect-ratio:1;border-radius:50%;transform:translate(-50%,-50%);background:repeating-conic-gradient(from 0deg,transparent 0deg 24deg,#b49affaa 27deg 30deg,transparent 34deg 56deg,#58e0d1aa 59deg 62deg,transparent 66deg 90deg);-webkit-mask:radial-gradient(closest-side,transparent 48%,#000 50% 51%,transparent 53% 65%,#000 67% 69%,transparent 71%);mask:radial-gradient(closest-side,transparent 48%,#000 50% 51%,transparent 53% 65%,#000 67% 69%,transparent 71%);opacity:.55;animation:feature-window-swirl 14s linear infinite}
+.feature-art-window:after{width:125%;opacity:.38;filter:blur(.4px);animation:feature-window-swirl-reverse 19s linear infinite}
+.feature-art-top,.feature-art-center,.feature-art-lines,.feature-art-chip{position:relative;z-index:2}
+@keyframes tile-spiral{to{transform:rotate(360deg)}}
+@keyframes tile-spiral-reverse{to{transform:rotate(-360deg)}}
+@media(prefers-reduced-motion:reduce){.art-grid div:before,.art-grid div:after,.feature-art-window:before,.feature-art-window:after{animation:none!important}}
+
+
+/* NammaTools: animated spiral detail on EVERY tool card in every category */
+.tool-card{position:relative;isolation:isolate;overflow:hidden}
+.tool-card>*{position:relative;z-index:2}
+.tool-card:before{z-index:1!important;inset:0!important;opacity:.52!important;background:conic-gradient(from 0deg at 82% 18%,transparent 0deg 35deg,#a78bfa30 58deg,transparent 82deg 150deg,#55d8cc28 176deg,transparent 205deg 275deg,#a78bfa24 302deg,transparent 330deg),radial-gradient(ellipse at 0% 0%,#9b82ed24,transparent 54%),radial-gradient(ellipse at 100% 100%,#4dd6c418,transparent 48%)!important;animation:tool-card-spiral 22s linear infinite}
+.tool-card:after{z-index:1!important;opacity:.3!important;top:-75%;left:-55%;width:110%;height:250%;background:repeating-conic-gradient(from 0deg at 78% 28%,transparent 0deg 18deg,#70d9d02b 21deg 23deg,transparent 27deg 46deg,#b49aff2b 49deg 51deg,transparent 55deg 90deg)!important;-webkit-mask:radial-gradient(ellipse at 78% 28%,transparent 0 24%,#000 25% 26%,transparent 27% 40%,#000 41% 42%,transparent 43%);mask:radial-gradient(ellipse at 78% 28%,transparent 0 24%,#000 25% 26%,transparent 27% 40%,#000 41% 42%,transparent 43%);animation:tool-card-spiral-reverse 30s linear infinite!important}
+@keyframes tool-card-spiral{to{filter:hue-rotate(35deg)}}
+@keyframes tool-card-spiral-reverse{to{transform:rotate(-360deg)}}
+.theme-light .tool-card:before{opacity:.3!important}
+.theme-light .tool-card:after{opacity:.2!important}
+@media(prefers-reduced-motion:reduce){.tool-card:before,.tool-card:after{animation:none!important}}
+
+
+/* Visible curved orbit lines on every tool card (not a color wash) */
+.tool-card{position:relative;isolation:isolate;overflow:hidden}
+.tool-card:before,.tool-card:after{content:"";position:absolute;pointer-events:none;z-index:1;border-radius:50%;width:190px;height:190px;right:-94px;top:-94px;left:auto;bottom:auto;transform-origin:center}
+.tool-card:before{opacity:.72!important;background:transparent!important;border:1.5px solid #9b82ed55;box-shadow:0 0 0 12px transparent,0 0 0 13.5px #55d8cc4d,0 0 0 27px transparent,0 0 0 28.5px #9b82ed38;clip-path:inset(0 0 0 0);animation:card-orbit-one 13s linear infinite!important}
+.tool-card:after{opacity:.78!important;top:-72px;right:-72px;left:auto;width:146px;height:146px;background:transparent!important;border:1.5px dashed #55d8cc88;box-shadow:0 0 0 16px transparent,0 0 0 17px #9b82ed55;animation:card-orbit-two 9s linear infinite!important}
+.tool-card>*{position:relative;z-index:2}
+@keyframes card-orbit-one{to{transform:rotate(360deg)}}
+@keyframes card-orbit-two{to{transform:rotate(-360deg)}}
+.theme-light .tool-card:before{border-color:#8064d966;box-shadow:0 0 0 12px transparent,0 0 0 13.5px #159e9180,0 0 0 27px transparent,0 0 0 28.5px #8064d955;opacity:.8!important}
+.theme-light .tool-card:after{border-color:#159e91a6;box-shadow:0 0 0 16px transparent,0 0 0 17px #8064d977;opacity:.82!important}
+@media(prefers-reduced-motion:reduce){.tool-card:before,.tool-card:after{animation:none!important}}
+
+
+/* Refined card motion: tiny, thin curved strokes drifting independently */
+.tool-card{position:relative;isolation:isolate;overflow:hidden}
+.tool-card:before,.tool-card:after{content:"";position:absolute;z-index:1;pointer-events:none;border-radius:50%;background:transparent;box-shadow:none}
+.tool-card:before{width:88px;height:46px;right:-19px;top:24px;border-top:1px solid #9b82ed75;border-right:1px solid #55d8cc70;transform:rotate(-24deg);animation:tiny-curve-drift-a 10s ease-in-out infinite alternate!important;opacity:.8!important}
+.tool-card:after{width:58px;height:34px;left:-13px;bottom:45px;border-bottom:1px solid #55d8cc80;border-left:1px solid #a78bfa70;transform:rotate(22deg);animation:tiny-curve-drift-b 13s ease-in-out infinite alternate!important;opacity:.75!important}
+.tool-card>*{position:relative;z-index:2}
+@keyframes tiny-curve-drift-a{0%{translate:0 0;rotate:-8deg}50%{translate:-10px 8px;rotate:8deg}100%{translate:-3px 16px;rotate:-3deg}}
+@keyframes tiny-curve-drift-b{0%{translate:0 0;rotate:5deg}50%{translate:12px -7px;rotate:-9deg}100%{translate:5px -14px;rotate:4deg}}
+.theme-light .tool-card:before{border-top-color:#8064d988;border-right-color:#159e9180;opacity:.8!important}
+.theme-light .tool-card:after{border-bottom-color:#159e9190;border-left-color:#8064d988;opacity:.8!important}
+@media(prefers-reduced-motion:reduce){.tool-card:before,.tool-card:after{animation:none!important}}
+
+
+/* Match the discovery popup's fine concentric arc motif on every tool card */
+.tool-card{position:relative;isolation:isolate;overflow:hidden}
+.tool-card:before,.tool-card:after{content:"";position:absolute;z-index:1;pointer-events:none;inset:0;border:0;border-radius:inherit;background-repeat:no-repeat}
+.tool-card:before{opacity:.9!important;background-image:radial-gradient(ellipse 145% 112% at 50% -30%,transparent 61.8%,#a78bfa30 62.1%,transparent 62.45%,transparent 72.8%,#55d8cc28 73.1%,transparent 73.45%,transparent 84%,#a78bfa22 84.25%,transparent 84.6%);background-size:130% 150%;background-position:50% -8%;animation:card-fine-arcs 17s ease-in-out infinite alternate!important}
+.tool-card:after{opacity:.8!important;background-image:radial-gradient(ellipse 120% 96% at 50% -22%,transparent 67%,#55d8cc26 67.3%,transparent 67.6%,transparent 79%,#a78bfa24 79.3%,transparent 79.6%);background-size:120% 145%;background-position:50% -4%;animation:card-fine-arcs-reverse 21s ease-in-out infinite alternate!important}
+.tool-card>*{position:relative;z-index:2}
+@keyframes card-fine-arcs{0%{transform:translate3d(-2px,-3px,0) rotate(-1deg)}100%{transform:translate3d(3px,5px,0) rotate(1deg)}}
+@keyframes card-fine-arcs-reverse{0%{transform:translate3d(3px,4px,0) rotate(1deg)}100%{transform:translate3d(-3px,-4px,0) rotate(-1deg)}}
+.theme-light .tool-card:before{opacity:.95!important}
+.theme-light .tool-card:after{opacity:.85!important}
+@media(prefers-reduced-motion:reduce){.tool-card:before,.tool-card:after{animation:none!important}}
+
+
+/* FINAL: only fine flowing curved lines inside tool cards — no rings, corner arcs or colour panels */
+.tool-card{position:relative;isolation:isolate;overflow:hidden}
+.tool-card:before,.tool-card:after{content:"";position:absolute!important;z-index:1!important;pointer-events:none;inset:0!important;width:auto!important;height:auto!important;top:0!important;right:0!important;bottom:0!important;left:0!important;border:0!important;border-radius:inherit!important;box-shadow:none!important;clip-path:none!important;transform:none}
+.tool-card:before{opacity:.62!important;background-color:transparent!important;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 340 220' preserveAspectRatio='none'%3E%3Cpath d='M-30 62 C45 5 92 125 165 73 S270 18 370 82' fill='none' stroke='%239b82ed' stroke-width='0.8' stroke-linecap='round'/%3E%3Cpath d='M-30 94 C48 38 100 158 180 105 S285 53 370 116' fill='none' stroke='%2355cfc4' stroke-width='0.7' stroke-linecap='round'/%3E%3C/svg%3E")!important;background-repeat:no-repeat!important;background-size:115% 100%!important;background-position:0 0!important;animation:tool-curves-flow-a 16s ease-in-out infinite alternate!important}
+.tool-card:after{opacity:.48!important;background-color:transparent!important;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 340 220' preserveAspectRatio='none'%3E%3Cpath d='M-20 170 C60 105 115 225 195 163 S295 115 365 170' fill='none' stroke='%2355cfc4' stroke-width='0.75' stroke-linecap='round'/%3E%3Cpath d='M-25 198 C55 132 122 250 205 190 S300 142 370 198' fill='none' stroke='%23a78bfa' stroke-width='0.7' stroke-linecap='round'/%3E%3C/svg%3E")!important;background-repeat:no-repeat!important;background-size:112% 100%!important;background-position:100% 0!important;animation:tool-curves-flow-b 20s ease-in-out infinite alternate!important}
+.tool-card>*{position:relative;z-index:2}
+@keyframes tool-curves-flow-a{from{background-position:-12px 0;transform:translateX(-2px)}to{background-position:12px 0;transform:translateX(3px)}}
+@keyframes tool-curves-flow-b{from{background-position:12px 0;transform:translateX(3px)}to{background-position:-12px 0;transform:translateX(-3px)}}
+.theme-light .tool-card:before{opacity:.55!important}
+.theme-light .tool-card:after{opacity:.42!important}
+@media(prefers-reduced-motion:reduce){.tool-card:before,.tool-card:after{animation:none!important}}
+
+
+/* Lower the visibility of the fine flowing card curves */
+.tool-card:before{opacity:.22!important}
+.tool-card:after{opacity:.16!important}
+.theme-light .tool-card:before{opacity:.18!important}
+.theme-light .tool-card:after{opacity:.13!important}
