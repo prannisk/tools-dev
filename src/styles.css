@@ -251,3 +251,16 @@
 .theme-light .tool-card:before{border-top-color:#8064d988;border-right-color:#159e9180;opacity:.8!important}
 .theme-light .tool-card:after{border-bottom-color:#159e9190;border-left-color:#8064d988;opacity:.8!important}
 @media(prefers-reduced-motion:reduce){.tool-card:before,.tool-card:after{animation:none!important}}
+
+
+/* Match the discovery popup's fine concentric arc motif on every tool card */
+.tool-card{position:relative;isolation:isolate;overflow:hidden}
+.tool-card:before,.tool-card:after{content:"";position:absolute;z-index:1;pointer-events:none;inset:0;border:0;border-radius:inherit;background-repeat:no-repeat}
+.tool-card:before{opacity:.9!important;background-image:radial-gradient(ellipse 145% 112% at 50% -30%,transparent 61.8%,#a78bfa30 62.1%,transparent 62.45%,transparent 72.8%,#55d8cc28 73.1%,transparent 73.45%,transparent 84%,#a78bfa22 84.25%,transparent 84.6%);background-size:130% 150%;background-position:50% -8%;animation:card-fine-arcs 17s ease-in-out infinite alternate!important}
+.tool-card:after{opacity:.8!important;background-image:radial-gradient(ellipse 120% 96% at 50% -22%,transparent 67%,#55d8cc26 67.3%,transparent 67.6%,transparent 79%,#a78bfa24 79.3%,transparent 79.6%);background-size:120% 145%;background-position:50% -4%;animation:card-fine-arcs-reverse 21s ease-in-out infinite alternate!important}
+.tool-card>*{position:relative;z-index:2}
+@keyframes card-fine-arcs{0%{transform:translate3d(-2px,-3px,0) rotate(-1deg)}100%{transform:translate3d(3px,5px,0) rotate(1deg)}}
+@keyframes card-fine-arcs-reverse{0%{transform:translate3d(3px,4px,0) rotate(1deg)}100%{transform:translate3d(-3px,-4px,0) rotate(-1deg)}}
+.theme-light .tool-card:before{opacity:.95!important}
+.theme-light .tool-card:after{opacity:.85!important}
+@media(prefers-reduced-motion:reduce){.tool-card:before,.tool-card:after{animation:none!important}}
