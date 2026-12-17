@@ -38,7 +38,7 @@ export default async function handler(req, res) {
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({
           contents: [{ role: 'user', parts: [{ text: text.trim(), speech_metadata: { style: typeof style === 'string' ? style.slice(0, 200) : 'natural Tamil narration' } }] }],
-          generationConfig: { responseModalities: ['AUDIO'], speechConfig: { voiceConfig: { prebuiltVoiceConfig: { voiceName } } } }
+          generationConfig: { responseModalities: ['AUDIO'], speechConfig: { voiceConfig: { voice: voiceName } } }
         })
       });
       const data = await upstream.json();
