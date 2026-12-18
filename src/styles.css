@@ -311,12 +311,12 @@
 /* Tool cards: subtle concentric curves flowing inward from the right edge,
    matching the circular motif in the Instagram suggestion banner. */
 .tool-card{position:relative;isolation:isolate;overflow:hidden}
-.tool-card:before,.tool-card:after{content:""!important;position:absolute!important;inset:0!important;z-index:1!important;pointer-events:none!important;border:0!important;border-radius:inherit!important;transform-origin:100% 50%}
-.tool-card:before{opacity:.25!important;background-color:transparent!important;background-image:radial-gradient(circle at 108% 50%,transparent 0 46px,#a78bfa30 46.7px,transparent 47.5px,transparent 69px,#a78bfa22 69.7px,transparent 70.5px,transparent 92px,#a78bfa18 92.7px,transparent 93.5px,transparent 115px,#a78bfa12 115.7px,transparent 116.5px)!important;background-repeat:no-repeat!important;background-size:100% 100%!important;animation:tool-card-rings 24s ease-in-out infinite alternate!important}
-.tool-card:after{opacity:.2!important;background-color:transparent!important;background-image:radial-gradient(circle at 108% 50%,transparent 0 58px,#55cfc426 58.7px,transparent 59.5px,transparent 81px,#55cfc41b 81.7px,transparent 82.5px,transparent 104px,#55cfc412 104.7px,transparent 105.5px)!important;background-repeat:no-repeat!important;background-size:100% 100%!important;animation:tool-card-rings-reverse 30s ease-in-out infinite alternate!important}
+.tool-card:before,.tool-card:after{content:""!important;position:absolute!important;inset:0!important;z-index:1!important;pointer-events:none!important;border:0!important;border-radius:inherit!important;transform-origin:108% 50%}
+.tool-card:before{opacity:.25!important;background-color:transparent!important;background-image:radial-gradient(circle at 108% 50%,transparent 0 46px,#a78bfa30 46.7px,transparent 47.5px,transparent 69px,#a78bfa22 69.7px,transparent 70.5px,transparent 92px,#a78bfa18 92.7px,transparent 93.5px,transparent 115px,#a78bfa12 115.7px,transparent 116.5px)!important;background-repeat:no-repeat!important;background-size:100% 100%!important;animation:tool-card-rings 38s linear infinite!important}
+.tool-card:after{opacity:.2!important;background-color:transparent!important;background-image:radial-gradient(circle at 108% 50%,transparent 0 58px,#55cfc426 58.7px,transparent 59.5px,transparent 81px,#55cfc41b 81.7px,transparent 82.5px,transparent 104px,#55cfc412 104.7px,transparent 105.5px)!important;background-repeat:no-repeat!important;background-size:100% 100%!important;animation:tool-card-rings-reverse 52s linear infinite!important}
 .tool-card>*{position:relative;z-index:2}
-@keyframes tool-card-rings{from{transform:translate3d(0,-2px,0) scale(1)}to{transform:translate3d(-4px,3px,0) scale(1.025)}}
-@keyframes tool-card-rings-reverse{from{transform:translate3d(-3px,2px,0) scale(1.02)}to{transform:translate3d(0,-3px,0) scale(1)}}
+@keyframes tool-card-rings{from{transform:rotate(0deg) scale(1)}to{transform:rotate(360deg) scale(1)}}
+@keyframes tool-card-rings-reverse{from{transform:rotate(360deg) scale(1)}to{transform:rotate(0deg) scale(1)}}
 .theme-light .tool-card:before{opacity:.2!important}
 .theme-light .tool-card:after{opacity:.15!important}
 @media(prefers-reduced-motion:reduce){.tool-card:before,.tool-card:after{animation:none!important}}
