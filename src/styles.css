@@ -384,3 +384,8 @@
 .brand-wordmark{gap:0!important;letter-spacing:-.6px}
 .brand-wordmark span{margin:0!important;padding:0!important;letter-spacing:-.7px}
 @media(max-width:760px){.top-brand .brand-wordmark{gap:0!important}.top-brand .brand-wordmark span{margin:0!important}}
+
+
+/* Header cleanup: remove wordmark gap */
+.top-brand{gap:0!important}
+.top-brand .brand-wordmark{gap:0!important}
