@@ -327,3 +327,31 @@
 .tool-card:after{opacity:.31!important}
 .theme-light .tool-card:before{opacity:.30!important}
 .theme-light .tool-card:after{opacity:.24!important}
+
+
+/* Keep the concentric circles visible inside cards; drift them gently instead of rotating
+   the clipped semicircle. Per-card delays and directions create natural variation. */
+.tool-card:before,.tool-card:after{transform-origin:center!important}
+.tool-card:before{background-position:0 0!important;animation:tool-card-circle-drift-a 19s ease-in-out infinite alternate!important}
+.tool-card:after{background-position:0 0!important;animation:tool-card-circle-drift-b 27s ease-in-out infinite alternate!important}
+@keyframes tool-card-circle-drift-a{
+  0%{transform:translate3d(0,-3px,0) scale(1)}
+  35%{transform:translate3d(-5px,2px,0) scale(1.015)}
+  70%{transform:translate3d(3px,5px,0) scale(1.005)}
+  100%{transform:translate3d(-2px,-2px,0) scale(1.02)}
+}
+@keyframes tool-card-circle-drift-b{
+  0%{transform:translate3d(-3px,3px,0) scale(1.01)}
+  40%{transform:translate3d(4px,-4px,0) scale(1)}
+  75%{transform:translate3d(-2px,-5px,0) scale(1.02)}
+  100%{transform:translate3d(3px,2px,0) scale(1.005)}
+}
+/* Vary each card's phase and timing so the whole grid never moves in unison */
+.tool-card:nth-child(5n+1):before{animation-delay:-3s!important;animation-duration:21s!important}
+.tool-card:nth-child(5n+2):before{animation-delay:-11s!important;animation-duration:17s!important}
+.tool-card:nth-child(5n+3):before{animation-delay:-7s!important;animation-duration:23s!important}
+.tool-card:nth-child(5n+4):before{animation-delay:-15s!important;animation-duration:18s!important}
+.tool-card:nth-child(5n+1):after{animation-delay:-13s!important;animation-duration:29s!important}
+.tool-card:nth-child(5n+2):after{animation-delay:-5s!important;animation-duration:25s!important}
+.tool-card:nth-child(5n+3):after{animation-delay:-19s!important;animation-duration:31s!important}
+.tool-card:nth-child(5n+4):after{animation-delay:-9s!important;animation-duration:26s!important}
