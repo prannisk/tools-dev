@@ -320,3 +320,10 @@
 .theme-light .tool-card:before{opacity:.2!important}
 .theme-light .tool-card:after{opacity:.15!important}
 @media(prefers-reduced-motion:reduce){.tool-card:before,.tool-card:after{animation:none!important}}
+
+
+/* Slightly strengthen the inward concentric arcs while keeping them subtle */
+.tool-card:before{opacity:.38!important}
+.tool-card:after{opacity:.31!important}
+.theme-light .tool-card:before{opacity:.30!important}
+.theme-light .tool-card:after{opacity:.24!important}
