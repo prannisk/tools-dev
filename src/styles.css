@@ -363,3 +363,18 @@
 .site-foot{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap}
 .footer-brand-logo{display:block;width:132px;height:42px;object-fit:contain;object-position:left center;flex:0 0 auto}
 @media(max-width:760px){.top-brand img{width:126px;height:44px}.site-foot{justify-content:flex-start;gap:10px 18px}.footer-brand-logo{width:118px;height:38px}.site-foot span:last-child{width:100%}}
+
+
+/* Brand lockup: use the approved artwork mark and readable theme-aware wordmark */
+.top-brand{display:flex;align-items:center;gap:8px;margin-left:auto;text-decoration:none;white-space:nowrap;line-height:1}
+.top-brand>img{display:block;width:44px;height:42px;object-fit:contain;flex:0 0 auto}
+.brand-wordmark{display:inline-flex;align-items:center;gap:5px;font-family:'Noto Sans Tamil','Latha',sans-serif;font-size:17px;font-weight:850;letter-spacing:-.35px;color:#f3f6ff}
+.brand-wordmark span{font-family:Arial,sans-serif;color:#39d45a;font-size:18px;letter-spacing:-.5px}
+.theme-light .brand-wordmark{color:#14213b}
+.theme-light .brand-wordmark span{color:#168b38}
+.site-foot{align-items:center;flex-wrap:wrap}
+.footer-brand{display:flex;align-items:center;gap:8px;flex:0 0 auto}
+.footer-brand>img{width:40px;height:38px;object-fit:contain}
+.footer-brand .brand-wordmark{font-size:16px}
+.footer-brand .brand-wordmark span{font-size:17px}
+@media(max-width:760px){.top-brand{gap:5px}.top-brand>img{width:35px;height:34px}.top-brand .brand-wordmark{font-size:13px;gap:3px}.top-brand .brand-wordmark span{font-size:14px}.footer-brand>img{width:34px;height:32px}}
