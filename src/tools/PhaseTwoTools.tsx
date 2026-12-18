@@ -1,7 +1,8 @@
 import { useState } from 'react'
 import { Download, Copy, RefreshCw } from 'lucide-react'
 type Props = { id: string }
-const saveText = (value:string,name:string) => { const blob=new Blob([value],{type:'text/plain;charset=utf-8'}),url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(url),1200) }
+const nammaDownloadName=(original:string)=>{const ext=original.includes('.')?original.split('.').pop()||'file':'file',d=new Date(),pad=(n:number)=>String(n).padStart(2,'0'),stamp=`${d.getFullYear()}-${pad(d.getMonth()+1)}-${pad(d.getDate())}_${pad(d.getHours())}-${pad(d.getMinutes())}-${pad(d.getSeconds())}`;return `Namma Tools_${stamp}.${ext.toLowerCase()}`}
+const saveText = (value:string,name:string) => { const blob=new Blob([value],{type:'text/plain;charset=utf-8'}),url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download=nammaDownloadName(name);a.click();setTimeout(()=>URL.revokeObjectURL(url),1200) }
 const csvParse = (s:string):string[][] => { const rows:string[][]=[];let row:string[]=[],cell='',quoted=false;for(let i=0;i<s.length;i++){const c=s[i];if(quoted){if(c==='"'&&s[i+1]==='"'){cell+='"';i++}else if(c==='"')quoted=false;else cell+=c}else if(c==='"'&&cell==='')quoted=true;else if(c===','){row.push(cell);cell=''}else if(c==='\n'){row.push(cell.replace(/\r$/,''));rows.push(row);row=[];cell=''}else cell+=c}if(quoted)throw Error('CSV contains an unclosed quoted field.');if(cell.length||row.length){row.push(cell.replace(/\r$/,''));rows.push(row)}return rows.filter(r=>r.some(v=>v.length)) }
 const csvCell=(v:unknown)=>{const s=v==null?'':String(v);return /[",\r\n]/.test(s)?'"'+s.replace(/"/g,'""')+'"':s}
 function PhaseTwoTool({id}:Props){
