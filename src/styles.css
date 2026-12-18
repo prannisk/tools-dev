@@ -378,3 +378,9 @@
 .footer-brand .brand-wordmark{font-size:16px}
 .footer-brand .brand-wordmark span{font-size:17px}
 @media(max-width:760px){.top-brand{gap:5px}.top-brand>img{width:35px;height:34px}.top-brand .brand-wordmark{font-size:13px;gap:3px}.top-brand .brand-wordmark span{font-size:14px}.footer-brand>img{width:34px;height:32px}}
+
+
+/* Tighten Tamil-English wordmark spacing */
+.brand-wordmark{gap:0!important;letter-spacing:-.6px}
+.brand-wordmark span{margin:0!important;padding:0!important;letter-spacing:-.7px}
+@media(max-width:760px){.top-brand .brand-wordmark{gap:0!important}.top-brand .brand-wordmark span{margin:0!important}}
